@@ -1,0 +1,243 @@
+{
+  "schema_version": 1,
+  "published_at": "2026-12-20T08:16:59Z",
+  "expires_at": "2031-12-20T08:16:59Z",
+  "models": [
+    {
+      "id": "flux-2-klein-4b-q4",
+      "name": "FLUX.2 klein 4B",
+      "description": "Makes pictures from a description, and changes your photos the way you describe.",
+      "jobs": [
+        "create",
+        "edit"
+      ],
+      "memory_bytes": 2888365506,
+      "full_size_memory_bytes": 7075958620,
+      "provider": "Black Forest Labs",
+      "license": "Apache 2.0",
+      "license_url": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B/blob/main/LICENSE.md",
+      "engine": "sdcpp",
+      "files": [
+        {
+          "role": "diffusion_model",
+          "filename": "flux-2-klein-4b-Q4_0.gguf",
+          "url": "https://huggingface.co/leejet/FLUX.2-klein-4B-GGUF/resolve/3b1f5a9dc3abb32238b053aeb3d823c30afdacbd/flux-2-klein-4b-Q4_0.gguf",
+          "sha256": "d1023499ef3f2f82ff7c50e6778495195c1b6cc34835741778868428111f9ff4",
+          "size_bytes": 2460378560,
+          "folder": "image"
+        },
+        {
+          "role": "text_encoder",
+          "filename": "Qwen3-4B-Q4_K_M.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen3-4B-GGUF/resolve/22c9fc8a8c7700b76a1789366280a6a5a1ad1120/Qwen3-4B-Q4_K_M.gguf",
+          "sha256": "f6f851777709861056efcdad3af01da38b31223a3ba26e61a4f8bf3a2195813a",
+          "size_bytes": 2497281312,
+          "folder": "safety"
+        },
+        {
+          "role": "vae",
+          "filename": "flux2-vae.safetensors",
+          "url": "https://huggingface.co/Comfy-Org/flux2-klein-4B/resolve/5b3abca5c0dc1ecd4eaf3340868d09063fc1c965/split_files/vae/flux2-vae.safetensors",
+          "sha256": "868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3",
+          "size_bytes": 336211292,
+          "folder": "image"
+        }
+      ],
+      "settings": {
+        "steps": "4",
+        "cfg-scale": "1.0",
+        "sampling-method": "euler"
+      }
+    },
+    {
+      "id": "ormbg",
+      "name": "ormbg",
+      "description": "Removes the background from a photo.",
+      "jobs": [
+        "remove_background"
+      ],
+      "memory_bytes": 2609192632,
+      "provider": "schirrmacher",
+      "license": "Apache 2.0",
+      "license_url": "https://huggingface.co/schirrmacher/ormbg",
+      "engine": "onnx",
+      "files": [
+        {
+          "role": "model",
+          "filename": "ormbg.onnx",
+          "url": "https://huggingface.co/onnx-community/ormbg-ONNX/resolve/034e2d884afbab897e10e78fc5bb566b29533fd6/onnx/model.onnx",
+          "sha256": "2830b6f461809cdc7e2f15d19fc1a898b14ad53504640d4147b525d53ebb09c9",
+          "size_bytes": 176116019,
+          "folder": "image"
+        }
+      ],
+      "settings": {
+        "recipe": "cutout"
+      }
+    },
+    {
+      "id": "real-esrgan-x4plus",
+      "name": "Real-ESRGAN x4plus",
+      "description": "Makes a photo four times as wide and as tall, and sharper.",
+      "jobs": [
+        "upscale"
+      ],
+      "memory_bytes": 472446402,
+      "provider": "Xintao Wang",
+      "license": "BSD-3-Clause",
+      "license_url": "https://github.com/xinntao/Real-ESRGAN/blob/master/LICENSE",
+      "engine": "sdcpp",
+      "files": [
+        {
+          "role": "upscaler",
+          "filename": "RealESRGAN_x4plus.pth",
+          "url": "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.1.0/RealESRGAN_x4plus.pth",
+          "sha256": "4fa0d38905f75ac06eb49a7951b426670021be3018265fd191d2125df9d682f1",
+          "size_bytes": 67040989,
+          "folder": "image"
+        }
+      ],
+      "settings": {}
+    },
+    {
+      "id": "ddcolor",
+      "name": "DDColor",
+      "description": "Adds colour to a black-and-white photo.",
+      "jobs": [
+        "colourise"
+      ],
+      "memory_bytes": 3919157657,
+      "provider": "piddnad",
+      "license": "Apache 2.0",
+      "license_url": "https://huggingface.co/rj-01/ddcolor-onnx/blob/main/LICENSE",
+      "engine": "onnx",
+      "files": [
+        {
+          "role": "model",
+          "filename": "ddcolor.onnx",
+          "url": "https://huggingface.co/rj-01/ddcolor-onnx/resolve/0f0cf7908dd990a411dad84dc0197074e23bb8b9/ddcolor.onnx",
+          "sha256": "060993cc2678699e431367a84270bc1c983b3160cd7380670892768140b841d5",
+          "size_bytes": 979599968,
+          "folder": "image"
+        }
+      ],
+      "settings": {
+        "recipe": "colourise"
+      }
+    },
+    {
+      "id": "z-image-turbo-q4",
+      "name": "Z-Image-Turbo",
+      "description": "Makes pictures from a description, and is good at writing words inside them.",
+      "engine": "sdcpp",
+      "jobs": [
+        "create"
+      ],
+      "files": [
+        {
+          "role": "diffusion_model",
+          "filename": "z_image_turbo-Q4_0.gguf",
+          "url": "https://huggingface.co/leejet/Z-Image-Turbo-GGUF/resolve/c61c0e422dc8b541b7548cf33a4ef8302b0f8085/z_image_turbo-Q4_0.gguf",
+          "sha256": "2bc57986874c84f7ec6d02d9d7070a53b0029954a0e38a6e1342eb91095572f5",
+          "size_bytes": 3683370944
+        },
+        {
+          "role": "text_encoder",
+          "filename": "Qwen3-4B-Q4_K_M.gguf",
+          "url": "https://huggingface.co/unsloth/Qwen3-4B-GGUF/resolve/22c9fc8a8c7700b76a1789366280a6a5a1ad1120/Qwen3-4B-Q4_K_M.gguf",
+          "sha256": "f6f851777709861056efcdad3af01da38b31223a3ba26e61a4f8bf3a2195813a",
+          "size_bytes": 2497281312,
+          "folder": "safety"
+        },
+        {
+          "role": "vae",
+          "filename": "z_image_ae.safetensors",
+          "url": "https://huggingface.co/Comfy-Org/z_image_turbo/resolve/6fc90a3b1b653e935a0d175e260736de25b84df5/split_files/vae/ae.safetensors",
+          "sha256": "afc8e28272cd15db3919bacdb6918ce9c1ed22e96cb12c4d5ed0fba823529e38",
+          "size_bytes": 335304388
+        }
+      ],
+      "settings": {
+        "steps": "8",
+        "cfg-scale": "1.0"
+      },
+      "memory_bytes": 4606352424,
+      "provider": "Tongyi-MAI",
+      "license": "Apache 2.0",
+      "license_url": "https://huggingface.co/leejet/Z-Image-Turbo-GGUF"
+    },
+    {
+      "id": "ben2",
+      "name": "BEN2",
+      "description": "Removes the background from a photo, keeping finer details.",
+      "engine": "onnx",
+      "jobs": [
+        "remove_background"
+      ],
+      "files": [
+        {
+          "role": "model",
+          "filename": "ben2.onnx",
+          "url": "https://huggingface.co/PramaLLC/BEN2/resolve/e48a20765fb421d19dcdb0bf3cc61e802ca5ec8f/BEN2_Base.onnx",
+          "sha256": "22cea62108ff53b7ccc20f7a008bf30494228d84b1687f29ecbe76936a998101",
+          "size_bytes": 222932053
+        }
+      ],
+      "settings": {
+        "recipe": "cutout_imagenet"
+      },
+      "memory_bytes": 7344394076,
+      "provider": "Prama LLC",
+      "license": "MIT",
+      "license_url": "https://huggingface.co/PramaLLC/BEN2"
+    },
+    {
+      "id": "birefnet",
+      "name": "BiRefNet",
+      "description": "Removes the background from a photo, keeping the finest details.",
+      "engine": "onnx",
+      "jobs": [
+        "remove_background"
+      ],
+      "files": [
+        {
+          "role": "model",
+          "filename": "birefnet_fp16.onnx",
+          "url": "https://huggingface.co/onnx-community/BiRefNet-ONNX/resolve/534d3c82d3bb8b2f0867db6dfbc3a525b8e42f67/onnx/model_fp16.onnx",
+          "sha256": "3654c741eb80bd926ada8fed1713b506ccf8d30eb1f6487e87eb9f234f33df09",
+          "size_bytes": 489666272
+        }
+      ],
+      "settings": {
+        "recipe": "cutout_imagenet_scores"
+      },
+      "memory_bytes": 18135499407,
+      "provider": "ZhengPeng7",
+      "license": "MIT",
+      "license_url": "https://huggingface.co/onnx-community/BiRefNet-ONNX"
+    },
+    {
+      "id": "real-esrgan-x4plus-anime",
+      "name": "Real-ESRGAN x4plus anime",
+      "description": "Makes a drawing four times as wide and as tall, and sharper.",
+      "engine": "sdcpp",
+      "jobs": [
+        "upscale"
+      ],
+      "files": [
+        {
+          "role": "upscaler",
+          "filename": "RealESRGAN_x4plus_anime_6B.pth",
+          "url": "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.2.4/RealESRGAN_x4plus_anime_6B.pth",
+          "sha256": "f872d837d3c90ed2e05227bed711af5671a6fd1c9f7d7e91c911a61f155e99da",
+          "size_bytes": 17938799
+        }
+      ],
+      "settings": {},
+      "memory_bytes": 440234147,
+      "provider": "Xintao Wang",
+      "license": "BSD-3-Clause",
+      "license_url": "https://github.com/xinntao/Real-ESRGAN/blob/master/LICENSE"
+    }
+  ]
+}
