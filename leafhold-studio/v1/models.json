@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "published_at": "2026-12-27T12:28:34Z",
-  "expires_at": "2031-12-27T12:28:34Z",
+  "published_at": "2026-12-27T12:47:54Z",
+  "expires_at": "2031-12-27T12:47:54Z",
   "models": [
     {
       "id": "flux-2-klein-4b-q4",
@@ -216,7 +216,7 @@
         "steps": "8",
         "cfg-scale": "1.0"
       },
-      "memory_bytes": 4831838208,
+      "memory_bytes": 5476083302,
       "provider": "Tongyi-MAI",
       "license": "Apache 2.0",
       "license_url": "https://huggingface.co/leejet/Z-Image-Turbo-GGUF",
