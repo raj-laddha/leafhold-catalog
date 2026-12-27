@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "published_at": "2026-12-20T08:16:59Z",
-  "expires_at": "2031-12-20T08:16:59Z",
+  "published_at": "2026-12-27T12:47:54Z",
+  "expires_at": "2031-12-27T12:47:54Z",
   "models": [
     {
       "id": "flux-2-klein-4b-q4",
@@ -11,8 +11,8 @@
         "create",
         "edit"
       ],
-      "memory_bytes": 2888365506,
-      "full_size_memory_bytes": 7075958620,
+      "memory_bytes": 4402341478,
+      "full_size_memory_bytes": 8053063680,
       "provider": "Black Forest Labs",
       "license": "Apache 2.0",
       "license_url": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B/blob/main/LICENSE.md",
@@ -47,16 +47,32 @@
         "steps": "4",
         "cfg-scale": "1.0",
         "sampling-method": "euler"
-      }
+      },
+      "systems": [],
+      "speeds": [
+        {
+          "name": "Standard",
+          "note": "Best detail.",
+          "steps": 4,
+          "default": true
+        },
+        {
+          "name": "Faster",
+          "note": "About a fifth quicker. Fine detail may be slightly softer.",
+          "steps": 3,
+          "default": false
+        }
+      ],
+      "limited_full_size_memory_bytes": 5046586572
     },
     {
-      "id": "ormbg",
+      "id": "ormbg-small",
       "name": "ormbg",
       "description": "Removes the background from a photo.",
       "jobs": [
         "remove_background"
       ],
-      "memory_bytes": 2609192632,
+      "memory_bytes": 1288490188,
       "provider": "schirrmacher",
       "license": "Apache 2.0",
       "license_url": "https://huggingface.co/schirrmacher/ormbg",
@@ -64,16 +80,18 @@
       "files": [
         {
           "role": "model",
-          "filename": "ormbg.onnx",
-          "url": "https://huggingface.co/onnx-community/ormbg-ONNX/resolve/034e2d884afbab897e10e78fc5bb566b29533fd6/onnx/model.onnx",
-          "sha256": "2830b6f461809cdc7e2f15d19fc1a898b14ad53504640d4147b525d53ebb09c9",
-          "size_bytes": 176116019,
+          "filename": "ormbg_quantized.onnx",
+          "url": "https://huggingface.co/onnx-community/ormbg-ONNX/resolve/034e2d884afbab897e10e78fc5bb566b29533fd6/onnx/model_quantized.onnx",
+          "sha256": "ffbcae62a7b675d616e64cb392ee028786c4cf74f83596590fba13733ef00171",
+          "size_bytes": 44315205,
           "folder": "image"
         }
       ],
       "settings": {
         "recipe": "cutout"
-      }
+      },
+      "systems": [],
+      "speeds": []
     },
     {
       "id": "real-esrgan-x4plus",
@@ -97,7 +115,42 @@
           "folder": "image"
         }
       ],
-      "settings": {}
+      "settings": {},
+      "systems": [
+        "Windows",
+        "Linux"
+      ],
+      "speeds": []
+    },
+    {
+      "id": "real-esrgan-x4plus-onnx",
+      "name": "Real-ESRGAN x4plus",
+      "description": "Makes a photo four times as wide and as tall, and sharper.",
+      "jobs": [
+        "upscale"
+      ],
+      "memory_bytes": 483183820,
+      "provider": "Xintao Wang",
+      "license": "BSD-3-Clause",
+      "license_url": "https://huggingface.co/rj-01/real-esrgan-onnx/blob/main/LICENSE",
+      "engine": "onnx",
+      "files": [
+        {
+          "role": "model",
+          "filename": "real_esrgan_x4plus.onnx",
+          "url": "https://huggingface.co/rj-01/real-esrgan-onnx/resolve/d06370ee4fce5472b74c9229fb7194d0270010f1/real_esrgan_x4plus.onnx",
+          "sha256": "49936f822b53665422200c6c274d212bc4e4355df4f40c483600bbff15d6eeb9",
+          "size_bytes": 33678102,
+          "folder": "image"
+        }
+      ],
+      "settings": {
+        "recipe": "upscale"
+      },
+      "systems": [
+        "Darwin"
+      ],
+      "speeds": []
     },
     {
       "id": "ddcolor",
@@ -106,7 +159,7 @@
       "jobs": [
         "colourise"
       ],
-      "memory_bytes": 3919157657,
+      "memory_bytes": 2254857830,
       "provider": "piddnad",
       "license": "Apache 2.0",
       "license_url": "https://huggingface.co/rj-01/ddcolor-onnx/blob/main/LICENSE",
@@ -123,7 +176,9 @@
       ],
       "settings": {
         "recipe": "colourise"
-      }
+      },
+      "systems": [],
+      "speeds": []
     },
     {
       "id": "z-image-turbo-q4",
@@ -161,10 +216,25 @@
         "steps": "8",
         "cfg-scale": "1.0"
       },
-      "memory_bytes": 4606352424,
+      "memory_bytes": 5476083302,
       "provider": "Tongyi-MAI",
       "license": "Apache 2.0",
-      "license_url": "https://huggingface.co/leejet/Z-Image-Turbo-GGUF"
+      "license_url": "https://huggingface.co/leejet/Z-Image-Turbo-GGUF",
+      "full_size_memory_bytes": 8482560409,
+      "limited_full_size_memory_bytes": 6120328396,
+      "speeds": [
+        {
+          "name": "Standard",
+          "note": "Best detail.",
+          "steps": 8,
+          "default": true
+        },
+        {
+          "name": "Faster",
+          "note": "About a quarter quicker. The pictures look much the same.",
+          "steps": 6
+        }
+      ]
     },
     {
       "id": "ben2",
@@ -186,7 +256,7 @@
       "settings": {
         "recipe": "cutout_imagenet"
       },
-      "memory_bytes": 7344394076,
+      "memory_bytes": 4939212390,
       "provider": "Prama LLC",
       "license": "MIT",
       "license_url": "https://huggingface.co/PramaLLC/BEN2"
@@ -211,7 +281,7 @@
       "settings": {
         "recipe": "cutout_imagenet_scores"
       },
-      "memory_bytes": 18135499407,
+      "memory_bytes": 13636521164,
       "provider": "ZhengPeng7",
       "license": "MIT",
       "license_url": "https://huggingface.co/onnx-community/BiRefNet-ONNX"
@@ -237,7 +307,39 @@
       "memory_bytes": 440234147,
       "provider": "Xintao Wang",
       "license": "BSD-3-Clause",
-      "license_url": "https://github.com/xinntao/Real-ESRGAN/blob/master/LICENSE"
+      "license_url": "https://github.com/xinntao/Real-ESRGAN/blob/master/LICENSE",
+      "systems": [
+        "Windows",
+        "Linux"
+      ]
+    },
+    {
+      "id": "real-esrgan-x4plus-anime-onnx",
+      "name": "Real-ESRGAN x4plus anime",
+      "description": "Makes a drawing four times as wide and as tall, and sharper.",
+      "engine": "onnx",
+      "jobs": [
+        "upscale"
+      ],
+      "files": [
+        {
+          "role": "model",
+          "filename": "real_esrgan_x4plus_anime_6b.onnx",
+          "url": "https://huggingface.co/rj-01/real-esrgan-onnx/resolve/d06370ee4fce5472b74c9229fb7194d0270010f1/real_esrgan_x4plus_anime_6b.onnx",
+          "sha256": "f67c80e5ade8c2d24ddfe8e132fc0b7a10282453ef32cb5c1f62c3be943dc164",
+          "size_bytes": 9010549
+        }
+      ],
+      "settings": {
+        "recipe": "upscale"
+      },
+      "memory_bytes": 386547056,
+      "provider": "Xintao Wang",
+      "license": "BSD-3-Clause",
+      "license_url": "https://huggingface.co/rj-01/real-esrgan-onnx/blob/main/LICENSE",
+      "systems": [
+        "Darwin"
+      ]
     }
   ]
 }
